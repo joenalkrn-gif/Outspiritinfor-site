@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Outspirit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600;9..144,900&family=Space+Mono:wght@400;700&family=Work+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0c0e0a;
+    --bg-panel: #14170f;
+    --bone: #e9e4d6;
+    --moss: #6c7a4d;
+    --moss-dim: #4a5537;
+    --rust: #a1432c;
+    --grey: #8b8c7c;
+    --line: rgba(233,228,214,0.12);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--bone);
+    font-family:'Work Sans',sans-serif;
+    font-weight:300;
+    overflow-x:hidden;
+    position:relative;
+  }
+  ::selection{background:var(--moss);color:var(--bg);}
+
+  /* grain texture overlay */
+  .grain{
+    position:fixed;inset:0;
+    pointer-events:none;
+    z-index:100;
+    opacity:0.05;
+    mix-blend-mode:overlay;
+  }
+
+  a{color:inherit;text-decoration:none;}
+
+  .eyebrow{
+    font-family:'Space Mono',monospace;
+    font-size:11px;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color:var(--moss);
+  }
+
+  h1,h2,h3{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed;top:0;left:0;right:0;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:26px 6vw;
+    z-index:50;
+    mix-blend-mode:difference;
+  }
+  .nav-mark{
+    font-family:'Fraunces',serif;
+    font-weight:900;
+    font-size:18px;
+    letter-spacing:0.02em;
+  }
+  .nav-links{display:flex;gap:36px;}
+  .nav-links a{
+    font-family:'Space Mono',monospace;
+    font-size:11px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--bone);
+    opacity:0.85;
+    transition:opacity .25s;
+  }
+  .nav-links a:hover{opacity:1;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100svh;
+    display:flex;flex-direction:column;justify-content:center;
+    padding:0 6vw;
+    position:relative;
+    background:
+      radial-gradient(ellipse 60% 50% at 30% 20%, rgba(108,122,77,0.14), transparent 60%),
+      radial-gradient(ellipse 50% 40% at 80% 80%, rgba(161,67,44,0.08), transparent 60%),
+      var(--bg);
+  }
+  .hero-eyebrow{margin-bottom:22px;}
+  .hero h1{
+    font-size:clamp(56px, 12vw, 168px);
+    line-height:0.88;
+    text-transform:lowercase;
+    color:var(--bone);
+    text-shadow: 0 0 60px rgba(108,122,77,0.25);
+  }
+  .hero-roles{
+    margin-top:26px;
+    font-family:'Space Mono',monospace;
+    font-size:clamp(11px,1.4vw,14px);
+    letter-spacing:0.05em;
+    color:var(--grey);
+    max-width:640px;
+    line-height:1.8;
+  }
+  .hero-roles span{color:var(--bone);}
+  .hero-genre{
+    margin-top:14px;
+    font-family:'Space Mono',monospace;
+    font-size:12px;
+    color:var(--moss);
+    letter-spacing:0.08em;
+  }
+
+  .latest{
+    margin-top:64px;
+    display:flex;align-items:center;gap:20px;
+    padding-top:24px;
+    border-top:1px solid var(--line);
+    max-width:520px;
+  }
+  .latest-cover{
+    width:64px;height:64px;flex:none;
+    background: linear-gradient(135deg, #3a4028, #1a1c14 60%, #5c2c22);
+    position:relative;
+    filter:contrast(1.1);
+  }
+  .latest-cover::after{
+    content:'';position:absolute;inset:0;
+    background-image:radial-gradient(circle at 30% 30%, rgba(233,228,214,0.08), transparent 40%);
+  }
+  .latest-text .eyebrow{margin-bottom:4px;}
+  .latest-text strong{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:20px;
+    display:block;
+  }
+  .latest-text em{
+    font-style:normal;
+    color:var(--grey);
+    font-size:13px;
+  }
+
+  .scroll-cue{
+    position:absolute;bottom:36px;left:6vw;
+    font-family:'Space Mono',monospace;
+    font-size:10px;letter-spacing:0.2em;color:var(--grey);
+    text-transform:uppercase;
+    display:flex;align-items:center;gap:10px;
+  }
+  .scroll-cue::after{
+    content:'';width:1px;height:36px;
+    background:linear-gradient(var(--moss), transparent);
+    animation:drip 2.4s ease-in-out infinite;
+  }
+  @keyframes drip{
+    0%,100%{opacity:0.3;} 50%{opacity:1;}
+  }
+
+  /* ---------- SECTION SHARED ---------- */
+  section{padding:140px 6vw;position:relative;}
+  .section-head{margin-bottom:64px;}
+  .section-head h2{
+    font-size:clamp(32px,5vw,56px);
+    text-transform:lowercase;
+    margin-top:10px;
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about{background:var(--bg-panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .about-grid{
+    display:grid;grid-template-columns:1fr 1.4fr;gap:80px;
+  }
+  .about-roles-list{
+    display:flex;flex-direction:column;gap:2px;
+  }
+  .about-roles-list div{
+    font-family:'Space Mono',monospace;
+    font-size:12px;letter-spacing:0.08em;
+    padding:14px 0;
+    border-bottom:1px solid var(--line);
+    color:var(--grey);
+    display:flex;justify-content:space-between;
+  }
+  .about-roles-list div span{color:var(--bone);}
+  .about-body p{
+    font-size:19px;line-height:1.75;
+    color:#cfcabb;
+    max-width:60ch;
+  }
+  .about-body p + p{margin-top:22px;}
+  .about-body .highlight{color:var(--bone);}
+  .edit-note{
+    margin-top:32px;
+    font-family:'Space Mono',monospace;
+    font-size:11px;
+    color:var(--moss);
+    border-left:2px solid var(--moss-dim);
+    padding-left:12px;
+    opacity:0.85;
+  }
+
+  /* ---------- DISCOGRAPHY ---------- */
+  .disco-sub{color:var(--grey);font-size:15px;max-width:56ch;margin-top:14px;}
+  .disco-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(220px,1fr));
+    gap:2px;
+    margin-top:56px;
+    background:var(--line);
+  }
+  .album{
+    background:var(--bg);
+    padding:22px;
+    display:flex;flex-direction:column;justify-content:space-between;
+    min-height:220px;
+    position:relative;
+    overflow:hidden;
+    transition:transform .35s cubic-bezier(.2,.8,.2,1);
+  }
+  .album:hover{transform:translateY(-4px);}
+  .album:hover .album-tex{opacity:0.9;transform:scale(1.06);}
+  .album-tex{
+    position:absolute;inset:0;z-index:0;opacity:0.55;
+    transition:all .5s ease;
+  }
+  .album-inner{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:space-between;height:100%;}
+  .album-type{
+    font-family:'Space Mono',monospace;
+    font-size:10px;letter-spacing:0.14em;text-transform:uppercase;
+    color:var(--bone);opacity:0.75;
+  }
+  .album-title{
+    font-family:'Fraunces',serif;font-weight:600;font-size:22px;
+    margin-top:auto;line-height:1.15;
+  }
+  .album-year{
+    font-family:'Space Mono',monospace;
+    font-size:11px;color:var(--bone);opacity:0.7;margin-top:8px;
+  }
+
+  /* ---------- LISTEN ---------- */
+  .listen{
+    display:grid;grid-template-columns:1fr 1fr;gap:2px;
+    background:var(--line);
+    margin-top:56px;
+  }
+  .listen-link{
+    background:var(--bg-panel);
+    padding:36px 32px;
+    display:flex;justify-content:space-between;align-items:center;
+    transition:background .25s;
+  }
+  .listen-link:hover{background:#1b1e13;}
+  .listen-name{font-family:'Fraunces',serif;font-size:24px;font-weight:600;}
+  .listen-arrow{font-family:'Space Mono',monospace;color:var(--moss);font-size:20px;transition:transform .25s;}
+  .listen-link:hover .listen-arrow{transform:translateX(6px);}
+
+  /* ---------- CONNECT ---------- */
+  .connect{text-align:center;background:
+      radial-gradient(ellipse 70% 60% at 50% 100%, rgba(108,122,77,0.10), transparent 70%), var(--bg);
+  }
+  .connect h2{font-size:clamp(40px,7vw,90px);text-transform:lowercase;}
+  .connect-sub{color:var(--grey);margin-top:16px;font-size:16px;}
+  .connect-links{
+    margin-top:56px;
+    display:flex;flex-direction:column;gap:0;
+    max-width:420px;margin-left:auto;margin-right:auto;
+  }
+  .connect-links a, .connect-links .soon{
+    font-family:'Space Mono',monospace;
+    font-size:14px;letter-spacing:0.1em;text-transform:uppercase;
+    padding:20px 0;
+    border-bottom:1px solid var(--line);
+    display:flex;justify-content:space-between;
+    color:var(--bone);
+    transition:color .25s;
+  }
+  .connect-links a:hover{color:var(--moss);}
+  .connect-links .soon{color:var(--grey);opacity:0.6;}
+  .connect-links span.tag{color:var(--grey);font-size:11px;}
+
+  footer{
+    padding:40px 6vw;
+    display:flex;justify-content:space-between;
+    font-family:'Space Mono',monospace;
+    font-size:10px;letter-spacing:0.1em;
+    color:var(--grey);
+    border-top:1px solid var(--line);
+    text-transform:uppercase;
+  }
+
+  @media(max-width:820px){
+    .about-grid{grid-template-columns:1fr;gap:40px;}
+    .listen{grid-template-columns:1fr;}
+    nav{padding:20px 5vw;}
+    .nav-links{gap:20px;}
+    section{padding:100px 5vw;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .scroll-cue::after{animation:none;}
+    .album{transition:none;}
+  }
+</style>
+</head>
+<body>
+
+<svg class="grain" width="0" height="0">
+  <filter id="noiseFilter">
+    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
+  </filter>
+</svg>
+<div class="grain" style="filter:url(#noiseFilter)"></div>
+
+<nav>
+  <div class="nav-mark">OUTSPIRIT</div>
+  <div class="nav-links">
+    <a href="#music">Music</a>
+    <a href="#about">About</a>
+    <a href="#connect">Connect</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow eyebrow">Alternative Rock</div>
+  <h1>outspirit</h1>
+  <div class="hero-roles">
+    <span>Artist</span> · <span>Singer</span> · <span>Songwriter</span> · <span>Producer</span> · <span>Mixing &amp; Mastering Engineer</span> · <span>Visual Artist</span>
+  </div>
+
+  <div class="latest">
+    <div class="latest-cover" style="background-image:url('https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/6b/1f/cf/6b1fcfac-28e6-933f-7902-0a6ff71611bc/artwork.jpg/1200x630wp-60.jpg');background-size:cover;background-position:center;"></div>
+    <div class="latest-text">
+      <div class="eyebrow">Latest Release · 2026</div>
+      <strong>In Blight</strong>
+      <em>7 songs</em>
+    </div>
+  </div>
+
+  <div class="scroll-cue">Scroll</div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-head">
+    <div class="eyebrow">Who</div>
+    <h2>the project</h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-roles-list">
+      <div>Role <span>Artist</span></div>
+      <div>Role <span>Singer</span></div>
+      <div>Role <span>Songwriter</span></div>
+      <div>Role <span>Producer</span></div>
+      <div>Role <span>Mixing &amp; Mastering</span></div>
+      <div>Role <span>Visual Artist</span></div>
+      <div>Genre <span>Alternative Rock</span></div>
+      <div>Releases <span>8 albums, 5 singles/EPs</span></div>
+    </div>
+    <div class="about-body">
+      <p><span class="highlight">Outspirit</span> is a one-person operation built around a single instinct: control the whole picture, from the first chord to the last visual. The music sits where alternative rock's melody meets something heavier and slower-burning underneath — written, sung, produced, mixed, and mastered without ever handing the work off to someone else.</p>
+      <p>That same hands-on instinct carries into the visual side. Cover art, imagery, and the overall look of each release come from the same place the songs do, so nothing feels bolted on afterward. Albums like <span class="highlight">Astray</span>, <span class="highlight">In Blight</span>, <span class="highlight">The Blackout</span>, and <span class="highlight">Swine</span> are really one long project — sound and image built together, treated as two sides of the same idea.</p>
+      <div class="edit-note">This bio is a starting draft — replace it with your own words whenever you're ready.</div>
+    </div>
+  </div>
+</section>
+
+<!-- DISCOGRAPHY -->
+<section id="music">
+  <div class="section-head">
+    <div class="eyebrow">Discography</div>
+    <h2>albums &amp; releases</h2>
+    <div class="disco-sub">Pulled from Spotify &amp; Apple Music. Cover art shown here is a placeholder pattern — swap in your real artwork any time.</div>
+  </div>
+
+  <div class="disco-grid">
+    <a class="album" href="https://music.apple.com/kr/album/in-blight/6795466682" target="_blank" rel="noopener"><div class="album-tex" style="background-image:url('https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/6b/1f/cf/6b1fcfac-28e6-933f-7902-0a6ff71611bc/artwork.jpg/1200x630wp-60.jpg');background-size:cover;background-position:center;"></div><div class="album-inner"><span class="album-type">Album</span><div><div class="album-title">In Blight</div><div class="album-year">2026 · Latest release</div></div></div></a>
+    <a class="album" href="https://music.apple.com/kr/album/astray/1866066391" target="_blank" rel="noopener"><div class="album-tex" style="background:linear-gradient(160deg, #3a4028, #0c0e0a 65%, #5c2c22)"></div><div class="album-inner"><span class="album-type">Album</span><div><div class="album-title">Astray</div><div class="album-year">2026</div></div></div></a>
+    <a class="album" href="https://music.apple.com/kr/album/yellow-rolls-destination/1850311531" target="_blank" rel="noopener"><div class="album-tex" style="background:radial-gradient(circle at 70% 70%, #4a5537, #0c0e0a 70%)"></div><div class="album-inner"><span class="album-type">Album</span><div><div class="album-title">Yellow Rolls Destination</div><div class="album-year">2025</div></div></div></a>
+    <a class="album" href="https://music.apple.com/kr/album/swine/1848088293" target="_blank" rel="noopener"><div class="album-tex" style="background:linear-gradient(200deg, #a1432c30, #14170f 60%)"></div><div class="album-inner"><span class="album-type">Album</span><div><div class="album-title">Swine</div><div class="album-year">2025</div></div></div></a>
+    <a class="album" href="https://music.apple.com/kr/album/the-blackout/1842263092" target="_blank" rel="noopener"><div class="album-tex" style="background:radial-gradient(circle at 20% 80%, #6c7a4d40, #0c0e0a 65%)"></div><div class="album-inner"><span class="album-type">Album</span><div><div class="album-title">The Blackout</div><div class="album-year">2025</div></div></div></a>
+    <a class="album" href="https://music.apple.com/kr/album/astral-exceed/1838305021" target="_blank" rel="noopener"><div class="album-tex" style="background:linear-gradient(140deg, #4a5537, #1a1c14 55%, #0c0e0a)"></div><div class="album-inner"><span class="album-type">Album</span><div><div class="album-title">Astral Exceed</div><div class="album-year">2025</div></div></div></a>
+    <a class="album" href="https://music.apple.com/kr/album/to-a-boy/1828564645" target="_blank" rel="noopener"><div class="album-tex" style="background:radial-gradient(circle at 50% 30%, #8b8c7c30, #0c0e0a 70%)"></div><div class="album-inner"><span class="album-type">Album</span><div><div class="album-title">To a Boy</div><div class="album-year">2025</div></div></div></a>
+    <a class="album" href="https://open.spotify.com/artist/4zXozzSSfecpUlcy5Bo9gK" target="_blank" rel="noopener"><div class="album-tex" style="background:linear-gradient(180deg, #5c2c2240, #14170f 60%)"></div><div class="album-inner"><span class="album-type">Album</span><div><div class="album-title">Waves, Presence</div><div class="album-year">2025</div></div></div></a>
+    <a class="album" href="https://music.apple.com/kr/album/holy-spirit-wake-me-in-your-dune-single/1861621967" target="_blank" rel="noopener"><div class="album-tex" style="background:radial-gradient(circle at 40% 60%, #6c7a4d35, #0c0e0a 65%)"></div><div class="album-inner"><span class="album-type">Single</span><div><div class="album-title">Holy Spirit, Wake Me in Your Dune</div><div class="album-year">2025</div></div></div></a>
+    <a class="album" href="https://music.apple.com/kr/album/snow-castle-single/1852528038" target="_blank" rel="noopener"><div class="album-tex" style="background:linear-gradient(210deg, #4a5537, #0c0e0a 60%)"></div><div class="album-inner"><span class="album-type">Single</span><div><div class="album-title">Snow Castle</div><div class="album-year">2025</div></div></div></a>
+    <a class="album" href="https://music.apple.com/kr/album/morse-ep/1836751637" target="_blank" rel="noopener"><div class="album-tex" style="background:radial-gradient(circle at 60% 40%, #a1432c25, #0c0e0a 70%)"></div><div class="album-inner"><span class="album-type">EP</span><div><div class="album-title">Morse</div><div class="album-year">2025</div></div></div></a>
+    <a class="album" href="https://music.apple.com/kr/album/the-dawn-ep/1805950417" target="_blank" rel="noopener"><div class="album-tex" style="background:linear-gradient(150deg, #8b8c7c25, #14170f 60%)"></div><div class="album-inner"><span class="album-type">EP</span><div><div class="album-title">The Dawn</div><div class="album-year">2025</div></div></div></a>
+    <a class="album" href="https://music.apple.com/kr/album/dont-cry-cause-its-gone-single/1768164074" target="_blank" rel="noopener"><div class="album-tex" style="background:radial-gradient(circle at 30% 70%, #6c7a4d30, #0c0e0a 65%)"></div><div class="album-inner"><span class="album-type">Single</span><div><div class="album-title">Don't Cry Cause It's Gone</div><div class="album-year">2024</div></div></div></a>
+  </div>
+</section>
+
+<!-- LISTEN -->
+<section class="about" style="border-top:1px solid var(--line);border-bottom:none;">
+  <div class="section-head">
+    <div class="eyebrow">Listen</div>
+    <h2>stream the catalog</h2>
+  </div>
+  <div class="listen">
+    <a class="listen-link" href="https://open.spotify.com/artist/4zXozzSSfecpUlcy5Bo9gK" target="_blank" rel="noopener">
+      <span class="listen-name">Spotify</span>
+      <span class="listen-arrow">→</span>
+    </a>
+    <a class="listen-link" href="https://music.apple.com/kr/artist/outspirit/1751825610" target="_blank" rel="noopener">
+      <span class="listen-name">Apple Music</span>
+      <span class="listen-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+<!-- CONNECT -->
+<section class="connect" id="connect">
+  <div class="eyebrow">Get in touch</div>
+  <h2>connect</h2>
+  <div class="connect-sub">Follow along for new releases and updates.</div>
+  <div class="connect-links">
+    <a href="https://www.instagram.com/outspiri" target="_blank" rel="noopener">Instagram <span class="tag">@outspiri</span></a>
+    <a href="https://www.tiktok.com/@outspirit" target="_blank" rel="noopener">TikTok <span class="tag">@outspirit</span></a>
+    <a href="https://x.com/outspirit_joe" target="_blank" rel="noopener">X / Twitter <span class="tag">@outspirit_joe</span></a>
+  </div>
+</section>
+
+<footer>
+  <div>Outspirit © 2026</div>
+  <div>Alternative Rock</div>
+</footer>
+
+</body>
+</html>
